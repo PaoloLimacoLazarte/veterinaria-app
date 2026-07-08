@@ -1,0 +1,129 @@
+<div class="container mt-4">
+
+
+<h2>
+Registrar Cita
+</h2>
+
+
+<form 
+[formGroup]="formulario"
+(ngSubmit)="guardar()">
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+Mascota
+</label>
+
+<input 
+class="form-control"
+formControlName="mascota">
+
+</div>
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+Veterinario
+</label>
+
+<input 
+class="form-control"
+formControlName="veterinario">
+
+</div>
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+Fecha
+</label>
+
+<input 
+type="date"
+class="form-control"
+formControlName="fecha">
+
+</div>
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+Hora
+</label>
+
+<input 
+type="time"
+class="form-control"
+formControlName="hora">
+
+</div>
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+Motivo
+</label>
+
+<textarea
+class="form-control"
+formControlName="motivo">
+</textarea>
+
+</div>
+
+
+
+<div class="mb-3">
+
+<label class="form-label">
+Estado
+</label>
+
+<select 
+class="form-control"
+formControlName="estado">
+
+<option>
+Pendiente
+</option>
+
+<option>
+Atendida
+</option>
+
+<option>
+Cancelada
+</option>
+
+</select>
+
+</div>
+
+
+
+<button 
+class="btn btn-primary"
+type="submit">
+
+Guardar Cita
+
+</button>
+
+
+
+</form>
+
+
+</div>

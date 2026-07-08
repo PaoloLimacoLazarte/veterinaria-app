@@ -1,0 +1,46 @@
+<h2>
+Agenda de Citas
+</h2>
+
+
+<a 
+routerLink="/citas/nueva"
+class="btn btn-success mb-3">
+
++ Nueva Cita
+
+</a>
+
+
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Mascota</th>
+<th>Veterinario</th>
+<th>Fecha</th>
+<th>Hora</th>
+<th>Estado</th>
+
+</tr>
+
+
+<tr *ngFor="let cita of citas">
+
+
+<td>{{cita.mascota}}</td>
+
+<td>{{cita.veterinario}}</td>
+
+<td>{{cita.fecha}}</td>
+
+<td>{{cita.hora}}</td>
+
+<td>{{cita.estado}}</td>
+
+
+</tr>
+
+
+</table>

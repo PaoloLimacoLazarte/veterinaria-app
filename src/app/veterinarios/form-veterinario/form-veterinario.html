@@ -1,0 +1,65 @@
+<h2>Nuevo Veterinario</h2>
+
+<form 
+[formGroup]="formulario"
+(ngSubmit)="guardar()">
+
+
+<div class="mb-3">
+
+<label>Nombre</label>
+
+<input 
+class="form-control"
+type="text"
+formControlName="nombre">
+
+</div>
+
+
+<div class="mb-3">
+
+<label>Especialidad</label>
+
+<input 
+class="form-control"
+type="text"
+formControlName="especialidad">
+
+</div>
+
+
+<div class="mb-3">
+
+<label>Teléfono</label>
+
+<input 
+class="form-control"
+type="text"
+formControlName="telefono">
+
+</div>
+
+
+<div class="mb-3">
+
+<label>Correo</label>
+
+<input 
+class="form-control"
+type="email"
+formControlName="correo">
+
+</div>
+
+
+<button 
+type="submit"
+class="btn btn-success">
+
+Guardar
+
+</button>
+
+
+</form>

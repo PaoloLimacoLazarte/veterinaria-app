@@ -1,0 +1,58 @@
+<h2>Nuevo Dueño</h2>
+
+
+<form 
+[formGroup]="formulario"
+(ngSubmit)="guardar()">
+
+
+<div class="mb-3">
+
+<label>
+Nombre
+</label>
+
+<input
+class="form-control"
+formControlName="nombre">
+
+</div>
+
+
+<div class="mb-3">
+
+<label>
+Teléfono
+</label>
+
+<input
+class="form-control"
+formControlName="telefono">
+
+</div>
+
+
+<div class="mb-3">
+
+<label>
+Correo
+</label>
+
+<input
+class="form-control"
+formControlName="correo">
+
+</div>
+
+
+
+<button
+class="btn btn-success"
+type="submit">
+
+Guardar
+
+</button>
+
+
+</form>

@@ -1,0 +1,63 @@
+<h2>Lista de Veterinarios</h2>
+
+
+<a 
+routerLink="/veterinarios/nuevo"
+class="btn btn-success mb-3">
+
++ Nuevo Veterinario
+
+</a>
+
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Nombre</th>
+<th>Especialidad</th>
+<th>Teléfono</th>
+<th>Correo</th>
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+<tr *ngFor="let veterinario of veterinarios">
+
+
+<td>{{veterinario.nombre}}</td>
+
+<td>{{veterinario.especialidad}}</td>
+
+<td>{{veterinario.telefono}}</td>
+
+<td>{{veterinario.correo}}</td>
+
+
+<td>
+
+<button 
+class="btn btn-danger btn-sm"
+(click)="eliminar(veterinario.id)">
+
+Eliminar
+
+</button>
+
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+</table>

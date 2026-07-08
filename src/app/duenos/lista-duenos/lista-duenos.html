@@ -1,0 +1,72 @@
+<h2>Lista de Dueños</h2>
+
+
+<a 
+routerLink="/duenos/nuevo"
+class="btn btn-success mb-3">
+
++ Nuevo Dueño
+
+</a>
+
+
+<table class="table table-bordered">
+
+
+<thead>
+
+<tr>
+
+<th>Nombre</th>
+<th>Teléfono</th>
+<th>Correo</th>
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+<tr *ngFor="let dueno of duenos">
+
+
+<td>
+{{dueno.nombre}}
+</td>
+
+
+<td>
+{{dueno.telefono}}
+</td>
+
+
+<td>
+{{dueno.correo}}
+</td>
+
+
+<td>
+
+
+<button
+class="btn btn-danger btn-sm"
+(click)="eliminar(dueno.id)">
+
+Eliminar
+
+</button>
+
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>

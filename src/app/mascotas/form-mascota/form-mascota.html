@@ -1,0 +1,74 @@
+<div class="container mt-4">
+
+    <h2>Registrar Mascota</h2>
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+        <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input type="text" class="form-control" formControlName="nombre">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Especie</label>
+            <select class="form-control" formControlName="especie">
+                <option value="">Seleccione</option>
+                <option>Perro</option>
+                <option>Gato</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Raza</label>
+            <input type="text" class="form-control" formControlName="raza">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Edad</label>
+            <input type="number" class="form-control" formControlName="edad">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Sexo</label>
+            <select class="form-control" formControlName="sexo">
+                <option value="">Seleccione</option>
+                <option>Macho</option>
+                <option>Hembra</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+
+            <label class="form-label">
+                Dueño
+            </label>
+
+            <select 
+                class="form-control"
+                formControlName="duenoId">
+
+                <option value="">
+                    Seleccione dueño
+                </option>
+
+
+                <option 
+                    *ngFor="let dueno of duenos"
+                    [value]="dueno.id">
+
+                    {{dueno.nombre}}
+
+                </option>
+
+
+            </select>
+
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Guardar
+        </button>
+
+    </form>
+
+</div>

@@ -1,0 +1,63 @@
+<h2>Lista de Mascotas</h2>
+
+<a 
+routerLink="/mascotas/nueva"
+class="btn btn-success mb-3">
+
++ Nueva Mascota
+
+</a>
+
+
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>Nombre</th>
+<th>Especie</th>
+<th>Raza</th>
+<th>Edad</th>
+<th>Dueño ID</th>
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+<tr *ngFor="let mascota of mascotas">
+
+<td>{{mascota.nombre}}</td>
+
+<td>{{mascota.especie}}</td>
+
+<td>{{mascota.raza}}</td>
+
+<td>{{mascota.edad}}</td>
+
+<td>{{mascota.duenoId}}</td>
+
+
+<td>
+
+<button 
+class="btn btn-danger btn-sm"
+(click)="eliminar(mascota.id)">
+
+Eliminar
+
+</button>
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+</table>
