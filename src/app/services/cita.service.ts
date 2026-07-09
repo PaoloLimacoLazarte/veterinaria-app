@@ -1,38 +1,70 @@
 import { Injectable } from '@angular/core';
 import { Cita } from '../models/cita';
 
-
 @Injectable({
-  providedIn:'root'
+  providedIn: 'root'
 })
 export class CitaService {
 
+  private citas: Cita[] = [];
 
-private citas:Cita[]=[];
+  constructor() {
+    this.cargar();
+  }
 
+  listar(): Cita[] {
+    return this.citas;
+  }
 
-listar():Cita[]{
+  guardar(cita: Cita): void {
+    this.citas.push(cita);
+    this.actualizarStorage();
+  }
 
-return this.citas;
+  eliminar(id: number): void {
+    this.citas = this.citas.filter(
+      c => c.id !== id
+    );
 
-}
+    this.actualizarStorage();
+  }
 
+  actualizarEstado(
+    id: number,
+    estado: string
+  ): void {
 
+    this.citas = this.citas.map(c => {
 
-guardar(cita:Cita){
+      if (c.id === id) {
+        c.estado = estado;
+      }
 
-this.citas.push(cita);
+      return c;
 
-}
+    });
 
+    this.actualizarStorage();
 
+  }
 
-eliminar(id:number){
+  private actualizarStorage(): void {
 
-this.citas =
-this.citas.filter(c=>c.id!==id);
+    localStorage.setItem(
+      'citas',
+      JSON.stringify(this.citas)
+    );
 
-}
+  }
 
+  private cargar(): void {
+
+    const datos = localStorage.getItem('citas');
+
+    if (datos) {
+      this.citas = JSON.parse(datos);
+    }
+
+  }
 
 }

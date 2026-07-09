@@ -13,6 +13,7 @@ import { FormVeterinario } from './veterinarios/form-veterinario/form-veterinari
 import { ListaDuenos } from './duenos/lista-duenos/lista-duenos';
 import { FormDueno } from './duenos/form-dueno/form-dueno';
 import { FormCita } from './citas/form-cita/form-cita';
+import { FormProducto } from './productos/form-producto/form-producto'
 
 export const routes: Routes = [
   { path: '', component: Dashboard },
@@ -28,4 +29,5 @@ export const routes: Routes = [
   { path: 'duenos', component: ListaDuenos },
   { path: 'duenos/nuevo', component: FormDueno },
   { path:'citas/nueva', component:FormCita},
+  { path:'productos/nuevo', component:FormProducto}
 ];

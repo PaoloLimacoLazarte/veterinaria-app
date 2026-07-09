@@ -1,63 +1,89 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+
 import { CitaService } from '../../services/cita.service';
+import { MascotaService } from '../../services/mascota.service';
+import { VeterinarioService } from '../../services/veterinario.service';
+
+import { Mascota } from '../../models/mascota';
+import { Veterinario } from '../../models/veterinario';
 
 
 @Component({
-  selector: 'app-form-cita',
+  selector:'app-form-cita',
   standalone:true,
   imports:[
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    CommonModule
   ],
   templateUrl:'./form-cita.html',
   styleUrl:'./form-cita.css'
 })
-export class FormCita {
+export class FormCita implements OnInit {
 
 
 formulario;
 
 
+mascotas:Mascota[]=[];
+
+veterinarios:Veterinario[]=[];
+
+
+
 constructor(
-  private fb:FormBuilder,
-  private citaService:CitaService
+ private fb:FormBuilder,
+ private citaService:CitaService,
+ private mascotaService:MascotaService,
+ private veterinarioService:VeterinarioService
 ){
 
 
 this.formulario=this.fb.group({
 
-  mascota:[
-    '',
-    Validators.required
-  ],
+ mascotaId:[
+  '',
+  Validators.required
+ ],
 
-  veterinario:[
-    '',
-    Validators.required
-  ],
+ veterinarioId:[
+  '',
+  Validators.required
+ ],
 
-  fecha:[
-    '',
-    Validators.required
-  ],
+ fecha:[
+  '',
+  Validators.required
+ ],
 
-  hora:[
-    '',
-    Validators.required
-  ],
+ hora:[
+  '',
+  Validators.required
+ ],
 
-  motivo:[
-    '',
-    Validators.required
-  ],
+ motivo:[
+  '',
+  Validators.required
+ ],
 
-  estado:[
-    'Pendiente',
-    Validators.required
-  ]
+ estado:[
+  'Pendiente',
+  Validators.required
+ ]
 
 });
 
+
+}
+
+
+
+ngOnInit(){
+
+ this.mascotas=this.mascotaService.listar();
+
+ this.veterinarios=this.veterinarioService.listar();
 
 }
 
@@ -69,21 +95,24 @@ guardar(){
 if(this.formulario.valid){
 
 
+const datos=this.formulario.value;
+
+
 this.citaService.guardar({
 
-  id:Date.now(),
+ id:Date.now(),
 
-  mascota:this.formulario.value.mascota ?? '',
+ mascotaId:Number(datos.mascotaId),
 
-  veterinario:this.formulario.value.veterinario ?? '',
+ veterinarioId:Number(datos.veterinarioId),
 
-  fecha:this.formulario.value.fecha ?? '',
+ fecha: datos.fecha ?? '',
 
-  hora:this.formulario.value.hora ?? '',
+ hora: datos.hora ?? '',
 
-  motivo:this.formulario.value.motivo ?? '',
+ motivo: datos.motivo ?? '',
 
-  estado:this.formulario.value.estado ?? 'Pendiente'
+ estado: datos.estado ?? 'Pendiente'
 
 
 });
@@ -93,9 +122,7 @@ alert('Cita registrada');
 
 
 this.formulario.reset({
-
-estado:'Pendiente'
-
+ estado:'Pendiente'
 });
 
 

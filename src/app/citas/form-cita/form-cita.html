@@ -18,9 +18,26 @@ Registrar Cita
 Mascota
 </label>
 
-<input 
+<select 
 class="form-control"
-formControlName="mascota">
+formControlName="mascotaId">
+
+
+<option value="">
+Seleccione mascota
+</option>
+
+
+<option 
+*ngFor="let mascota of mascotas"
+[value]="mascota.id">
+
+{{mascota.nombre}}
+
+</option>
+
+
+</select>
 
 </div>
 
@@ -32,9 +49,26 @@ formControlName="mascota">
 Veterinario
 </label>
 
-<input 
+<select 
 class="form-control"
-formControlName="veterinario">
+formControlName="veterinarioId">
+
+
+<option value="">
+Seleccione veterinario
+</option>
+
+
+<option 
+*ngFor="let veterinario of veterinarios"
+[value]="veterinario.id">
+
+{{veterinario.nombre}}
+
+</option>
+
+
+</select>
 
 </div>
 

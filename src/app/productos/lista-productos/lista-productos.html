@@ -1,1 +1,98 @@
-<p>lista-productos works!</p>
+<h2>
+Lista de Productos
+</h2>
+
+
+<a
+routerLink="/productos/nuevo"
+class="btn btn-success mb-3">
+
++ Nuevo Producto
+
+</a>
+
+
+
+<table class="table table-bordered">
+
+
+<thead>
+
+<tr>
+
+<th>Nombre</th>
+
+<th>Categoría</th>
+
+<th>Precio</th>
+
+<th>Stock</th>
+
+<th>Acciones</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody>
+
+
+<tr *ngFor="let producto of productos">
+
+
+<td>
+{{producto.nombre}}
+</td>
+
+
+<td>
+{{producto.categoria}}
+</td>
+
+
+<td>
+S/ {{producto.precio}}
+</td>
+
+
+<td>
+
+<span *ngIf="producto.stock > 0">
+    {{producto.stock}}
+</span>
+
+
+<span 
+*ngIf="producto.stock === 0"
+class="text-danger">
+
+Sin stock
+
+</span>
+
+</td>
+
+
+<td>
+
+<button
+class="btn btn-danger btn-sm"
+(click)="eliminar(producto.id)">
+
+Eliminar
+
+</button>
+
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>
